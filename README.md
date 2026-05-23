@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎓 IIT JEE Advanced AI Tutor
 
-## Getting Started
+A full-stack, AI-powered tutoring application designed to help students solve and understand complex IIT JEE Advanced mathematics and physics problems. 
 
-First, run the development server:
+Built with **Next.js**, **LangChain.js**, and powered by **Groq's** blazing-fast `llama-3.3-70b-versatile` model.
 
-```bash
+## 🚀 Tech Stack
+
+* **Frontend:** Next.js 15 (App Router), React, Tailwind CSS
+* **Backend:** Next.js API Routes (Serverless)
+* **AI Engine:** LangChain.js (`@langchain/core`, `@langchain/groq`)
+* **LLM:** Meta Llama 3.3 70B (via Groq API)
+
+## ✨ Features
+
+* **High-Speed Inference:** Utilizes Groq's LPU infrastructure for near-instantaneous AI responses.
+* **Specialized Persona:** The agent is strictly prompted to act as an IIT JEE Advanced tutor, focusing on clear, step-by-step conceptual explanations rather than just giving away answers.
+* **Secure API Architecture:** API keys and LangChain logic are isolated on the server (`/api/agent`), ensuring zero credential leakage to the client browser.
+* **Modern UI:** A clean, responsive chat interface built with Tailwind CSS.
+
+## 🛠️ Getting Started
+
+### 1. Clone the repository
+\`\`\`bash
+git clone https://github.com/yourusername/iit-tutor-agent.git
+cd iit-tutor-agent
+\`\`\`
+
+### 2. Install dependencies
+\`\`\`bash
+npm install
+\`\`\`
+
+### 3. Set up environment variables
+Create a `.env.local` file at the root of your project and add your Groq API key:
+\`\`\`env
+GROQ_API_KEY=your_groq_api_key_here
+\`\`\`
+*(You can get a free API key from the [Groq Console](https://console.groq.com/keys)).*
+
+### 4. Run the development server
+\`\`\`bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\`\`\`
+Open [http://localhost:3000](http://localhost:3000) in your browser to start asking questions.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📂 Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+* `src/app/page.tsx`: The main React frontend featuring the chat interface and state management.
+* `src/app/api/agent/route.ts`: The Next.js API endpoint where the LangChain Groq agent is initialized and securely executed.
+* `AGENTS.md`: Instruction manual for AI coding assistants (Cursor, Copilot) to understand the Next.js App Router context.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔮 Roadmap / Next Steps
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* [ ] **Python Code Execution Tool:** Integrate a backend Python sandbox so the agent can autonomously write and execute `numpy` and `sympy` scripts to verify its mathematical calculations before answering.
+* [ ] **Markdown Rendering:** Update the frontend UI to properly render LaTeX equations and markdown formatting returned by the LLM.
+* [ ] **Conversation Memory:** Implement LangChain's `BufferMemory` so the tutor remembers previous messages in the chat session.
